@@ -3,3 +3,4 @@ android/
 www/supabase.js
 *.apk
 *.keystore
+www/fonts/

@@ -27,7 +27,11 @@ jobs:
         run: npm install --no-audit --no-fund
 
       - name: Copiar librería de Supabase dentro de la app
-        run: cp node_modules/@supabase/supabase-js/dist/umd/supabase.js www/supabase.js
+        run: |
+          cp node_modules/@supabase/supabase-js/dist/umd/supabase.js www/supabase.js
+          mkdir -p www/fonts
+          cp node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-{500,600,700}-normal.woff2 www/fonts/
+          cp node_modules/@fontsource/inter/files/inter-latin-{400,500,600}-normal.woff2 www/fonts/
 
       - name: Crear proyecto Android
         run: |

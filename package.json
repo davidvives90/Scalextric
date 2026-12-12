@@ -9,7 +9,9 @@
     "@supabase/supabase-js": "2.120.0",
     "@capacitor-community/text-to-speech": "6.1.0",
     "@capacitor/share": "7.0.4",
-    "@capacitor/filesystem": "7.1.9"
+    "@capacitor/filesystem": "7.1.9",
+    "@fontsource/barlow-condensed": "5.3.1",
+    "@fontsource/inter": "5.3.1"
   },
   "devDependencies": {
     "@capacitor/cli": "7.6.11"

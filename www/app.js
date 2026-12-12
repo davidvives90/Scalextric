@@ -122,6 +122,7 @@ function fillSel(){
  for(const [id,o] of [['#sCi',oc],['#sCe',oc],['#sPi',op],['#sPe',op]]){const s=$(id),v=s.value;s.innerHTML=o;s.value=v}
  const last=LS.get('setup2',null);
  if(last&&!fillSel.done&&coches.length){fillSel.done=1;for(const k in last){const e=$('#'+k);if(!e)continue;if(e.type==='checkbox')e.checked=last[k];else if(e.tagName!=='SELECT'||[...e.options].some(o=>o.value===last[k]))e.value=last[k]}if(last.modo)setModo(last.modo)}
+ if(!last&&!fillSel.def&&coches.length){fillSel.def=1;$('#sCi').value=coches[0]?.id||'';$('#sCe').value=coches[1]?.id||'';$('#sPi').value=pilotos[0]?.id||'';$('#sPe').value=pilotos[1]?.id||''}
  const ac=activeCamp();$('#campBox').classList.toggle('hide',!ac);if(ac)$('#campName').textContent=ac.nombre;
 }
 function setModo(m){modo=m;for(const b of $$('#sModo button'))b.classList.toggle('on',b.dataset.m===m);$('#boxV').classList.toggle('hide',m!=='vueltas');$('#boxT').classList.toggle('hide',m==='vueltas');$('#modoHelp').textContent=MODOS[m]}

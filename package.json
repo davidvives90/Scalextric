@@ -6,7 +6,10 @@
   "dependencies": {
     "@capacitor/android": "7.6.11",
     "@capacitor/core": "7.6.11",
-    "@supabase/supabase-js": "2.120.0"
+    "@supabase/supabase-js": "2.120.0",
+    "@capacitor-community/text-to-speech": "6.1.0",
+    "@capacitor/share": "7.0.4",
+    "@capacitor/filesystem": "7.1.9"
   },
   "devDependencies": {
     "@capacitor/cli": "7.6.11"

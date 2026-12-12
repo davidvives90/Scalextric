@@ -37,7 +37,10 @@ jobs:
           cp android-extra/MainActivity.java android/app/src/main/java/com/davidvives/carrera/MainActivity.java
           # Permiso de cámara
           sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.CAMERA" />\n    <uses-feature android:name="android.hardware.camera" android:required="false" />#' android/app/src/main/AndroidManifest.xml
+          # Voz (Android 11+ necesita declarar el servicio de texto a voz)
+          sed -i 's#</manifest>#    <queries><intent><action android:name="android.intent.action.TTS_SERVICE" /></intent></queries>\n</manifest>#' android/app/src/main/AndroidManifest.xml
           grep -q CAMERA android/app/src/main/AndroidManifest.xml
+          grep -q TTS_SERVICE android/app/src/main/AndroidManifest.xml
           # Número de versión que sube en cada compilación
           sed -i "s/versionCode 1$/versionCode ${{ github.run_number }}/; s/versionName \"1.0\"/versionName \"1.${{ github.run_number }}\"/" android/app/build.gradle
 

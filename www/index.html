@@ -21,6 +21,9 @@ button,input,select{font:inherit;font-size:16px;color:inherit}
 .btn.sm{min-height:44px;padding:0 14px;font-size:15px;border-radius:12px}
 .btn.w{width:100%}
 .btn:disabled{opacity:.4}
+.ib{width:44px;height:44px;border-radius:12px;border:0;background:var(--s1);box-shadow:inset 0 0 0 1px var(--line);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none;color:var(--mut)}
+.ib svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ib.on{color:var(--gold)}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 input,select{min-height:48px;width:100%;border:0;border-radius:12px;padding:0 14px;background:var(--s2);box-shadow:inset 0 0 0 1px var(--line)}
 select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 15px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:36px}
@@ -31,18 +34,31 @@ main{max-width:980px;margin:0 auto;padding:0 14px}
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .mut{color:var(--mut);font-size:13px}
 .hide{display:none!important}
+.h{font-size:30px;font-weight:600;margin:18px 2px 4px}
+.h3{font-size:21px;font-weight:600}
 details summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:44px;font-weight:600}
+details summary::-webkit-details-marker{display:none}
 details summary::after{content:"+";font-size:22px;color:var(--mut)}details[open] summary::after{content:"–"}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;background:var(--s2);padding:4px;border-radius:14px;box-shadow:inset 0 0 0 1px var(--line)}
+.seg button{min-height:42px;border:0;border-radius:10px;background:none;color:var(--mut);font-weight:600;font-size:14px;cursor:pointer}
+.seg button.on{background:var(--ink);color:#0a0b0d}
+.chk{display:flex;gap:12px;align-items:center;color:var(--ink);font-size:14px;margin:14px 0 0}
+.chk input{width:22px;min-height:22px;accent-color:var(--gold);flex:none}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th,.tbl td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+.tbl th{font-size:12px;color:var(--mut);font-weight:500}
+.tbl td:first-child,.tbl th:first-child{text-align:left}
+.av{width:40px;height:40px;border-radius:50%;object-fit:cover;background:var(--s2);flex:none;display:inline-flex;align-items:center;justify-content:center;font-weight:600;color:var(--mut)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-header{position:sticky;top:0;z-index:6;background:rgba(10,11,13,.9);backdrop-filter:blur(12px);padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:6;background:rgba(10,11,13,.92);backdrop-filter:blur(12px);padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
 .logo{width:30px;height:30px;border-radius:8px;flex:none}
-header h1{font-size:22px;font-weight:600;flex:1}
-#net{font-size:12px;display:flex;align-items:center;gap:6px;color:var(--mut);background:var(--s1);padding:6px 10px;border-radius:99px}
+header h1{font-size:22px;font-weight:600;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#net{font-size:12px;display:flex;align-items:center;gap:6px;color:var(--mut);background:var(--s1);padding:6px 10px;border-radius:99px;flex:none}
 #net i{width:8px;height:8px;border-radius:50%;background:#666}
 #net.on i{background:var(--pb);box-shadow:0 0 8px var(--pb)}
 nav{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(13,14,17,.96);backdrop-filter:blur(12px);border-top:1px solid var(--line);z-index:6;padding-bottom:env(safe-area-inset-bottom)}
@@ -52,11 +68,21 @@ nav button.on{color:var(--ink)}nav button.on svg{stroke:var(--gold)}
 #dock{position:fixed;left:0;right:0;bottom:calc(62px + env(safe-area-inset-bottom));z-index:5;padding:10px 14px;background:linear-gradient(transparent,var(--bg) 35%)}
 #dock>div{max-width:980px;margin:0 auto;display:flex;gap:10px}
 #dock .btn{flex:1}
+#lights{position:fixed;inset:0;z-index:20;background:rgba(5,5,7,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px}
+#lights .bar{display:flex;gap:min(3vw,18px);background:#050505;padding:18px;border-radius:20px;box-shadow:0 0 0 2px #222}
+#lights .col{display:flex;flex-direction:column;gap:10px;background:#111;padding:10px;border-radius:12px}
+#lights .col i{width:min(12vw,70px);height:min(12vw,70px);border-radius:50%;background:#2a0b0b}
+#lights .col i.on{background:#ff2a2a;box-shadow:0 0 30px #ff2a2a}
+#lights p{font-family:"Barlow Condensed";font-size:34px;font-weight:700;margin:0;text-align:center}
+#lights .fs{color:var(--slow);font-size:22px}
+#modal{position:fixed;inset:0;z-index:15;background:rgba(0,0,0,.7);display:flex;align-items:flex-end;justify-content:center}
+#modal>div{background:var(--s1);width:100%;max-width:640px;max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -1px 0 var(--line)}
+#modal .mh{display:flex;align-items:center;gap:10px;margin-bottom:8px}#modal .mh h2{flex:1;font-size:26px;font-weight:600}
+#modal img,#modal video{width:100%;border-radius:12px;display:block;background:#000}
 </style>
 <header><img class="logo" src="logo.png" alt=""><h1>Control de carrera</h1><span id="net"><i></i><span>Conectando</span></span></header>
 
 <main>
-<!-- CARRERA -->
 <section id="v-carrera">
 <style>
 .lanes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -64,19 +90,25 @@ nav button.on{color:var(--ink)}nav button.on svg{stroke:var(--gold)}
 .lane::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--c)}
 .lane.int{--c:var(--int)}.lane.ext{--c:var(--ext)}
 .lane .pad{padding:14px 14px 10px}
-.lane .top{display:flex;justify-content:space-between;align-items:center;font-size:13px}
-.lane .top b{color:var(--c);font-weight:600}
+.lane .top{display:flex;justify-content:space-between;align-items:center;font-size:13px;gap:6px;flex-wrap:wrap}
+.lane .top b{color:var(--c);font-weight:600;flex:1 0 auto}
 .pos{font-family:"Barlow Condensed";font-weight:700;font-size:15px;padding:2px 8px;border-radius:6px;background:var(--s2)}
 .pos.p1{background:var(--gold);color:#111}
+.tag{font-family:"Barlow Condensed";font-weight:700;font-size:14px;padding:2px 7px;border-radius:6px}
+.tag.win{background:var(--gold);color:#111}.tag.fs{background:var(--slow);color:#111}
 .lane h2{font-size:clamp(19px,4.6vw,26px);font-weight:600;margin-top:10px;display:flex;align-items:center;gap:8px}
 .lane h2 span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dot{width:12px;height:12px;border-radius:50%;flex:none}
-.pil{color:var(--mut);font-size:13px;min-height:19px}
-.lapc{display:flex;align-items:baseline;gap:4px;margin-top:8px}
+.pil{color:var(--mut);font-size:13px;min-height:24px;display:flex;align-items:center;gap:6px;margin-top:2px}
+.pil img{width:22px;height:22px;border-radius:50%;object-fit:cover}
+.lapc{display:flex;align-items:baseline;gap:4px;margin-top:6px}
 .lapc .num{font-size:clamp(40px,11vw,64px)}.lapc small{font-family:"Barlow Condensed";font-size:20px;color:var(--mut)}
 .prog{height:4px;background:var(--s2);border-radius:4px;overflow:hidden}.prog i{display:block;height:100%;background:var(--c);transition:width .4s}
+.fuel{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12px;color:var(--mut)}
+.fuel div{flex:1;height:6px;border-radius:4px;background:var(--s2);overflow:hidden}.fuel i{display:block;height:100%;background:var(--pb)}
+.fuel.low i{background:var(--slow)}.fuel.out i{background:var(--int)}.fuel.out{color:var(--int)}
 .live{background:var(--s2);margin:0 10px;border-radius:12px;padding:10px 12px;text-align:center;transition:background .3s}
-.live .lb{font-size:12px;color:var(--mut)}
+.live .lb{font-size:12px;color:var(--mut);display:block}
 .live .t{font-size:clamp(34px,10vw,58px);font-weight:600;line-height:1.05;display:block}
 .live.frz .t{color:var(--k,var(--ink))}
 .live.frz{background:color-mix(in srgb,var(--k,var(--ink)) 14%,var(--s2))}
@@ -88,23 +120,20 @@ nav button.on{color:var(--ink)}nav button.on svg{stroke:var(--gold)}
 .kv b{font-family:"Barlow Condensed";font-size:21px;font-weight:600;font-variant-numeric:tabular-nums}
 .kv small{color:var(--mut);font-size:12px}
 .rec{color:var(--rec)!important}.pbc{color:var(--pb)!important}
-.win{position:absolute;right:10px;top:44px;background:var(--gold);color:#111;font-family:"Barlow Condensed";font-weight:700;font-size:15px;padding:3px 10px;border-radius:6px}
-.badge{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;margin-top:4px}
-.badge.r{background:var(--rec);color:#fff}.badge.p{background:var(--pb);color:#04140b}
-#raceTop{display:flex;align-items:flex-end;gap:10px;margin:16px 2px 12px}
-#raceTop div{flex:1}
+#raceTop{display:flex;align-items:flex-end;gap:10px;margin:16px 2px 10px}
+#raceTop>div:first-child{flex:1}
 #raceTop h2{font-size:28px;font-weight:600}
 #estado{font-size:13px;color:var(--mut);display:flex;align-items:center;gap:6px;margin-top:4px}
 #estado i{width:8px;height:8px;border-radius:50%;background:var(--mut)}
 #estado.en_curso i{background:var(--pb);animation:pl 1.2s infinite}#estado.cuenta i{background:var(--gold)}
 @keyframes pl{50%{opacity:.3}}
+#clockBox{text-align:right}#clockBox span{display:block;font-size:12px;color:var(--mut)}
 #clock{font-size:34px;font-weight:600}
-.tbl{width:100%;border-collapse:collapse}
-.tbl th,.tbl td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
-.tbl th{font-size:12px;color:var(--mut);font-weight:500}
-.tbl td:first-child,.tbl th:first-child{text-align:left;color:var(--mut);width:52px}
-.tbl td b{font-family:"Barlow Condensed";font-size:19px;font-weight:600}
-.tbl td em{font-style:normal;font-family:"Barlow Condensed";font-size:14px;display:block}
+.rtools{display:flex;gap:8px;margin:0 2px 12px;align-items:center}
+.ltb td b{font-family:"Barlow Condensed";font-size:19px;font-weight:600}
+.ltb td em{font-style:normal;font-family:"Barlow Condensed";font-size:14px;display:block}
+.ltb td:first-child{color:var(--mut);width:48px}
+.ltb td.ph{cursor:pointer}
 .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:var(--mut)}
 .legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
 #chart{width:100%;height:170px;display:block}
@@ -114,48 +143,78 @@ nav button.on{color:var(--ink)}nav button.on svg{stroke:var(--gold)}
 .lsel{border-radius:14px;padding:12px;background:var(--s2);box-shadow:inset 3px 0 0 var(--c)}
 .lsel.int{--c:var(--int)}.lsel.ext{--c:var(--ext)}
 .lsel b{color:var(--c);font-size:13px;font-weight:600}
-.lsel select,.lsel input{background:var(--s1)}
+.lsel select{background-color:var(--s1)}
+body.tv{padding:0}
+body.tv header,body.tv nav,body.tv #dock,body.tv .tvx,body.tv .kv,body.tv .rtools{display:none!important}
+body.tv main{max-width:none;padding:12px}
+body.tv #raceTop{margin:0 90px 4px 4px}
+body.tv .lane .pad{padding:10px 14px 8px}
+body.tv .lane h2{font-size:min(4vw,8vh);margin-top:4px}
+body.tv .pil{display:none}
+body.tv .lapc{margin-top:0}
+body.tv .lapc .num{font-size:min(9vw,17vh)}
+body.tv .live .t{font-size:min(9vw,17vh)}
+body.tv .live{margin:0 12px 12px;padding:6px}
+body.tv #raceTop h2{font-size:min(4vw,7vh)}
+body.tv #clock{font-size:min(6vw,11vh)}
+#tvExit{position:fixed;right:12px;top:12px;z-index:8}
 @media(max-width:400px){.lane .pad{padding:12px 10px 8px}.live{margin:0 6px;padding:8px 6px}.kv div{padding:7px 8px}.kv b{font-size:18px}.lanes{gap:8px}}
 </style>
 <div id="setup" class="hide">
-  <h2 style="font-size:30px;font-weight:600;margin:18px 2px 4px">Nueva carrera</h2>
-  <p class="mut" style="margin:0 2px 12px">Elige los coches. El móvil juez dará la salida con el semáforo.</p>
+  <h2 class="h">Nueva carrera</h2>
+  <p class="mut" style="margin:0 2px 12px">Elige coches y pilotos. El móvil juez dará la salida con el semáforo.</p>
   <div class="g2">
-    <div class="lsel int"><b>Carril interior</b><label for="sCi">Coche</label><select id="sCi"></select><label for="sPi">Piloto</label><input id="sPi" maxlength="40" placeholder="Nombre"></div>
-    <div class="lsel ext"><b>Carril exterior</b><label for="sCe">Coche</label><select id="sCe"></select><label for="sPe">Piloto</label><input id="sPe" maxlength="40" placeholder="Nombre"></div>
+    <div class="lsel int"><b>Carril interior</b><label for="sCi">Coche</label><select id="sCi"></select><label for="sPi">Piloto</label><select id="sPi"></select></div>
+    <div class="lsel ext"><b>Carril exterior</b><label for="sCe">Coche</label><select id="sCe"></select><label for="sPe">Piloto</label><select id="sPe"></select></div>
   </div>
   <div class="card">
-    <label for="sV" style="margin-top:0">Vueltas</label>
-    <div class="stp"><button type="button" data-st="-1" aria-label="Menos vueltas">−</button><input id="sV" type="number" min="1" max="500" value="10" inputmode="numeric"><button type="button" data-st="1" aria-label="Más vueltas">+</button></div>
-    <details style="margin-top:12px"><summary>Circuito</summary>
+    <div class="seg" id="sModo"><button data-m="vueltas" class="on">Vueltas</button><button data-m="tiempo">Tiempo</button><button data-m="clasif">Clasificación</button></div>
+    <p class="mut" id="modoHelp" style="margin:8px 2px 0"></p>
+    <div id="boxV"><label for="sV">Vueltas</label>
+      <div class="stp"><button type="button" data-st="sV" data-d="-1" aria-label="Menos">−</button><input id="sV" type="number" min="1" max="500" value="10" inputmode="numeric"><button type="button" data-st="sV" data-d="1" aria-label="Más">+</button></div></div>
+    <div id="boxT" class="hide"><label for="sT">Minutos</label>
+      <div class="stp"><button type="button" data-st="sT" data-d="-1" aria-label="Menos">−</button><input id="sT" type="number" min="1" max="600" value="3" inputmode="numeric"><button type="button" data-st="sT" data-d="1" aria-label="Más">+</button></div></div>
+    <label class="chk hide" id="campBox"><input id="sCamp" type="checkbox" checked> <span>Puntúa para el campeonato <b id="campName"></b></span></label>
+    <details style="margin-top:12px"><summary>Combustible y boxes</summary>
+      <label class="chk" style="margin-top:0"><input id="sFuel" type="checkbox"> Activar combustible</label>
+      <div class="g2">
+        <div><label for="sFV">Depósito (vueltas)</label><input id="sFV" type="number" min="1" max="500" value="8" inputmode="numeric"></div>
+        <div><label for="sFP">Parada en boxes (s)</label><input id="sFP" type="number" min="0" max="60" step="0.5" value="3" inputmode="decimal"></div>
+      </div>
+      <p class="mut">Sin combustible las vueltas no cuentan. Para repostar, detén el coche en boxes los segundos indicados: esa vuelta lenta se detecta como parada y llena el depósito.</p>
+    </details>
+    <details><summary>Circuito</summary>
       <div class="g2">
         <div><label for="sLi">Largo carril interior (m)</label><input id="sLi" type="number" step="0.01" min="0.1" value="5.00" inputmode="decimal"></div>
         <div><label for="sLe">Largo carril exterior (m)</label><input id="sLe" type="number" step="0.01" min="0.1" value="5.40" inputmode="decimal"></div>
       </div>
       <label for="sE">Escala de los coches (1:x)</label><input id="sE" type="number" min="1" max="200" value="32" inputmode="numeric">
-      <p class="mut">Con el largo de cada carril se calcula la velocidad media. Se recuerda para la próxima vez.</p>
     </details>
   </div>
 </div>
 <div id="race" class="hide">
-  <div id="raceTop"><div><h2 id="rTit">Carrera</h2><div id="estado"><i></i><span></span></div></div><span id="clock" class="t">0:00.0</span></div>
+  <div id="raceTop"><div><h2 id="rTit">Carrera</h2><div id="estado"><i></i><span></span></div></div><div id="clockBox"><span id="clockLb">Tiempo</span><b id="clock" class="t">0:00.0</b></div></div>
+  <div class="rtools">
+    <button class="ib" id="tVoz" aria-label="Voz del comentarista en este móvil"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg></button>
+    <button class="ib" id="tTv" aria-label="Pantalla grande"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg></button>
+    <span class="mut" id="tVozTxt"></span>
+    <button class="btn sm ghost hide" id="tRep" style="margin-left:auto">Ver repetición</button>
+  </div>
   <div class="lanes" id="lanes"></div>
-  <div class="card"><div class="row" style="justify-content:space-between"><h3 style="font-size:21px;font-weight:600">Vuelta a vuelta</h3><span class="mut">Diferencia con la vuelta anterior</span></div><div id="tabla"></div>
-    <div class="legend"><span><i style="background:var(--rec)"></i>Récord del coche</span><span><i style="background:var(--pb)"></i>Mejor de la carrera</span><span>✎ Apuntada a mano</span></div></div>
-  <div class="card"><h3 style="font-size:21px;font-weight:600">Ritmo</h3><svg id="chart" role="img" aria-label="Gráfico de tiempos por vuelta"></svg></div>
+  <div class="card tvx"><div class="row" style="justify-content:space-between"><h3 class="h3">Vuelta a vuelta</h3><span class="mut">Diferencia con la anterior</span></div><div id="tabla"></div>
+    <div class="legend"><span><i style="background:var(--rec)"></i>Récord del coche</span><span><i style="background:var(--pb)"></i>Mejor de la carrera</span><span>✎ a mano</span><span>⛽ boxes</span><span>▣ foto del cronómetro</span></div></div>
+  <div class="card tvx"><h3 class="h3">Ritmo</h3><svg id="chart" role="img" aria-label="Gráfico de tiempos por vuelta"></svg></div>
 </div>
 </section>
 
-<!-- JUEZ -->
 <section id="v-juez" class="hide">
 <style>
 #camWrap{position:relative;background:#000;border-radius:var(--r);overflow:hidden;margin-top:14px;touch-action:none;box-shadow:inset 0 0 0 1px var(--line)}
 #cam{display:block;width:100%;height:auto}
 #ov{position:absolute;inset:0;width:100%;height:100%}
-#cd{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"Barlow Condensed";font-weight:700;font-size:34vw;color:#fff;text-shadow:0 4px 30px #000;pointer-events:none}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.seg .btn{min-height:48px;font-size:15px;background:var(--s2);color:var(--ink);box-shadow:inset 0 -3px 0 var(--c)}
-.seg .btn.on{background:var(--c);color:#fff}
+.mk{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
+.mk .btn{min-height:46px;font-size:14px;padding:0 8px;background:var(--s2);color:var(--ink);box-shadow:inset 0 -3px 0 var(--c)}
+.mk .btn.on{background:var(--c);color:#111}
 .jl{--c:var(--int)}.jl.ext{--c:var(--ext)}
 .jl .row{justify-content:space-between}
 .jl b{color:var(--c);font-weight:600}
@@ -164,22 +223,20 @@ nav button.on{color:var(--ink)}nav button.on svg{stroke:var(--gold)}
 .meter u{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink)}
 .flash{animation:fl .5s}@keyframes fl{from{background:color-mix(in srgb,var(--gold) 30%,transparent)}}
 input[type=range]{box-shadow:none;background:none;padding:0;accent-color:var(--gold)}
-.chk{display:flex;gap:12px;align-items:center;color:var(--ink);font-size:14px;margin:14px 0 0}
-.chk input{width:22px;min-height:22px;accent-color:var(--gold)}
 </style>
 <div id="judgeIntro" class="card" style="margin-top:14px">
   <h2 style="font-size:28px;font-weight:600">Móvil juez</h2>
-  <p class="mut" style="margin:6px 0 14px;font-size:14px">Coloca este móvil fijo y enchufado, mirando la línea de meta desde arriba. Marcarás una zona sobre cada carril y cada coche que la cruce suma una vuelta.</p>
+  <p class="mut" style="margin:6px 0 14px;font-size:14px">Coloca este móvil fijo y enchufado, mirando la línea de meta desde arriba. Si cabe en la imagen, encuadra también la pantalla del cuentavueltas: se guardará una foto suya en cada vuelta para verificar.</p>
   <button class="btn go w" id="bCam">Activar cámara</button>
   <p id="camErr" class="mut"></p>
 </div>
 <div id="judge" class="hide">
-  <div id="camWrap"><video id="cam" playsinline muted></video><canvas id="ov"></canvas><div id="cd"></div></div>
-  <div class="seg"><button class="btn" id="mInt" style="--c:var(--int)">Marcar interior</button><button class="btn" id="mExt" style="--c:var(--ext)">Marcar exterior</button></div>
-  <p class="mut" id="mHelp" style="margin:8px 2px 0"></p>
+  <div id="camWrap"><video id="cam" playsinline muted></video><canvas id="ov"></canvas></div>
+  <div class="mk"><button class="btn" data-mk="int" style="--c:var(--int)">Interior</button><button class="btn" data-mk="ext" style="--c:var(--ext)">Exterior</button><button class="btn" data-mk="crono" style="--c:var(--gold)">Cronómetro</button></div>
+  <p class="mut" id="mHelp" style="margin:8px 2px 0">Toca un botón y arrastra sobre la imagen para marcar su zona.</p>
   <div class="card">
-    <div class="jl" id="jlInt"><div class="row"><b>Interior</b><span class="mut" id="jsInt">sin marcar</span></div><div class="meter"><i></i><u></u></div></div>
-    <div class="jl ext" id="jlExt" style="margin-top:14px"><div class="row"><b>Exterior</b><span class="mut" id="jsExt">sin marcar</span></div><div class="meter"><i></i><u></u></div></div>
+    <div class="jl" id="jl-int"><div class="row"><b>Interior</b><span class="mut js">sin marcar</span></div><div class="meter"><i></i><u></u></div></div>
+    <div class="jl ext" id="jl-ext" style="margin-top:14px"><div class="row"><b>Exterior</b><span class="mut js">sin marcar</span></div><div class="meter"><i></i><u></u></div></div>
     <p class="mut" id="fps" style="margin:12px 0 0"></p>
   </div>
   <div class="card">
@@ -189,6 +246,7 @@ input[type=range]{box-shadow:none;background:none;padding:0;accent-color:var(--g
       <label for="minLap">Tiempo mínimo de vuelta: <span id="minLapV"></span> s</label>
       <input id="minLap" type="range" min="0.5" max="10" step="0.1" value="2">
       <label class="chk"><input id="firstStart" type="checkbox" checked> Los coches salen antes de la meta: la primera pasada pone el crono en marcha</label>
+      <label class="chk"><input id="optRep" type="checkbox" checked> Grabar repetición de la llegada</label>
       <label class="chk"><input id="test" type="checkbox"> Modo prueba: pita al detectar, sin guardar</label>
     </details>
   </div>
@@ -196,43 +254,71 @@ input[type=range]{box-shadow:none;background:none;padding:0;accent-color:var(--g
     <details><summary>Correcciones a mano</summary>
       <p class="mut" style="margin:0 0 10px">Si la cámara se salta una pasada, súmala. Deshacer borra la última vuelta del carril.</p>
       <div class="g2">
-        <button class="btn sm" id="aInt" style="background:var(--int);color:#fff">+1 interior</button>
-        <button class="btn sm" id="aExt" style="background:var(--ext);color:#fff">+1 exterior</button>
-        <button class="btn sm ghost" id="uInt">Deshacer interior</button>
-        <button class="btn sm ghost" id="uExt">Deshacer exterior</button>
+        <button class="btn sm" data-add="int" style="background:var(--int);color:#fff">+1 interior</button>
+        <button class="btn sm" data-add="ext" style="background:var(--ext);color:#fff">+1 exterior</button>
+        <button class="btn sm ghost" data-undo="int">Deshacer interior</button>
+        <button class="btn sm ghost" data-undo="ext">Deshacer exterior</button>
+        <button class="btn sm ghost" data-fuel="int">Repostar interior</button>
+        <button class="btn sm ghost" data-fuel="ext">Repostar exterior</button>
       </div>
     </details>
   </div>
 </div>
 </section>
 
-<!-- COCHES -->
-<section id="v-coches" class="hide">
+<section id="v-garaje" class="hide">
 <style>
-.car{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
-.car:last-child{border-bottom:0}
+.car{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.car:last-child,.pl:last-child{border-bottom:0}
 .car .sw{width:10px;align-self:stretch;border-radius:6px}
-.car h3{font-size:22px;font-weight:600}
+.car h3,.pl h3{font-size:22px;font-weight:600}
 .recs{display:flex;gap:16px;margin-top:6px;flex-wrap:wrap}
 .recs div{font-size:12px;color:var(--mut)}.recs b{display:block;font-family:"Barlow Condensed";font-size:20px;font-weight:600;color:var(--rec)}
+.chev{color:var(--mut);font-size:24px}
+.pl{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.pl .av{width:48px;height:48px}
+.pl>div{flex:1}
 .del{background:none;border:0;color:var(--mut);min-height:44px;min-width:44px;cursor:pointer;font-size:13px}
+.st td:nth-child(2){text-align:left}
+.st td:last-child{font-family:"Barlow Condensed";font-size:22px;font-weight:700}
+.bars>div{display:grid;grid-template-columns:64px minmax(0,1fr) 56px;gap:8px;align-items:center;font-size:12px;margin:6px 0;color:var(--mut)}
+.bars i{display:block;height:10px;border-radius:5px;background:var(--c,var(--rec))}
+.bars b{text-align:right;font-family:"Barlow Condensed";font-size:16px;color:var(--ink);font-weight:600}
+.kpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+.kpi div{background:var(--s2);border-radius:12px;padding:10px 12px}
+.kpi span{display:block;font-size:12px;color:var(--mut)}.kpi b{font-family:"Barlow Condensed";font-size:24px;font-weight:600}
 </style>
-<h2 style="font-size:30px;font-weight:600;margin:18px 2px 4px">Garaje</h2>
-<p class="mut" style="margin:0 2px">Récord de cada coche en cada carril (sin contar vueltas apuntadas a mano).</p>
-<div class="card" id="cars"></div>
-<div class="card">
-  <details id="addCar"><summary>Añadir coche</summary>
+<h2 class="h">Garaje</h2>
+<div class="seg" id="gTabs" style="margin:10px 0"><button data-g="coches" class="on">Coches</button><button data-g="pilotos">Pilotos</button><button data-g="camp">Campeonato</button></div>
+<div id="g-coches">
+  <div class="card" id="cars"></div>
+  <div class="card"><details id="addCar"><summary>Añadir coche</summary>
     <div class="g2" style="grid-template-columns:minmax(0,1fr) 72px">
       <div><label for="cN">Nombre</label><input id="cN" maxlength="60" placeholder="Ej. Ford GT40 nº 6"></div>
       <div><label for="cC">Color</label><input id="cC" type="color" value="#e63946" style="padding:6px"></div>
     </div>
     <label for="cT">Notas</label><input id="cT" maxlength="200" placeholder="Motor, imán, neumáticos…">
     <button class="btn w" id="bCoche" style="margin-top:14px">Guardar coche</button>
-  </details>
+  </details></div>
+</div>
+<div id="g-pilotos" class="hide">
+  <div class="card" id="pils"></div>
+  <div class="card"><details id="addPil"><summary>Añadir piloto</summary>
+    <label for="pN">Nombre</label><input id="pN" maxlength="40" placeholder="Nombre o apodo">
+    <label for="pF">Foto (opcional)</label><input id="pF" type="file" accept="image/*" style="padding:10px">
+    <button class="btn w" id="bPil" style="margin-top:14px">Guardar piloto</button>
+  </details></div>
+</div>
+<div id="g-camp" class="hide">
+  <div class="card" id="campCard"></div>
+  <div class="card"><details id="addCamp"><summary>Nuevo campeonato</summary>
+    <label for="kN">Nombre</label><input id="kN" maxlength="60" placeholder="Ej. Copa de invierno">
+    <p class="mut">Puntos: 10 al ganador, 6 al segundo y 1 extra por la vuelta más rápida (en km/h, para poder comparar carriles).</p>
+    <button class="btn w" id="bCamp">Empezar campeonato</button>
+  </details></div>
 </div>
 </section>
 
-<!-- HISTORIAL -->
 <section id="v-hist" class="hide">
 <style>
 .hr{display:block;width:100%;text-align:left;background:var(--s1);border:0;border-radius:var(--r);padding:14px 16px;margin:10px 0;box-shadow:inset 0 0 0 1px var(--line);cursor:pointer}
@@ -241,7 +327,7 @@ input[type=range]{box-shadow:none;background:none;padding:0;accent-color:var(--g
 .hr .ln i{align-self:stretch;border-radius:3px}
 .hr .ln b{font-weight:600}
 </style>
-<h2 style="font-size:30px;font-weight:600;margin:18px 2px 4px">Historial</h2>
+<h2 class="h">Historial</h2>
 <div id="hist"></div>
 </section>
 </main>
@@ -250,350 +336,17 @@ input[type=range]{box-shadow:none;background:none;padding:0;accent-color:var(--g
 <nav>
   <button data-v="carrera" class="on"><svg viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/></svg>Carrera</button>
   <button data-v="juez"><svg viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 1 2-2h2l2-2h6l2 2h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg>Juez</button>
-  <button data-v="coches"><svg viewBox="0 0 24 24"><path d="M3 15l2-5c.4-1 1.2-2 2.5-2h9c1.3 0 2.1 1 2.5 2l2 5v3H3z"/><circle cx="7.5" cy="18" r="1.8"/><circle cx="16.5" cy="18" r="1.8"/></svg>Coches</button>
+  <button data-v="garaje"><svg viewBox="0 0 24 24"><path d="M3 15l2-5c.4-1 1.2-2 2.5-2h9c1.3 0 2.1 1 2.5 2l2 5v3H3z"/><circle cx="7.5" cy="18" r="1.8"/><circle cx="16.5" cy="18" r="1.8"/></svg>Garaje</button>
   <button data-v="hist"><svg viewBox="0 0 24 24"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg>Historial</button>
 </nav>
-<div id="toast" style="position:fixed;left:50%;top:calc(70px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--ink);color:#0a0b0d;font-weight:500;padding:10px 16px;border-radius:12px;display:none;z-index:9;max-width:90vw"></div>
+<div id="lights" class="hide"><div class="bar">
+  <div class="col"><i></i><i></i></div><div class="col"><i></i><i></i></div><div class="col"><i></i><i></i></div><div class="col"><i></i><i></i></div><div class="col"><i></i><i></i></div>
+</div><p id="lightsTxt">Preparados</p><p class="fs" id="lightsFs"></p></div>
+<div id="modal" class="hide"><div><div class="mh"><h2 id="mT"></h2><button class="ib" id="mX" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="mB"></div></div></div>
+<button class="btn sm hide" id="tvExit">Salir</button>
+<div id="toast" style="position:fixed;left:50%;top:calc(70px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--ink);color:#0a0b0d;font-weight:500;padding:10px 16px;border-radius:12px;display:none;z-index:30;max-width:90vw"></div>
 
 <script src="supabase.js"></script>
-<script>
-{
-const SB_URL='https://qglbfkdllorvozaswxbr.supabase.co';
-const SB_KEY='sb_publishable_dROecGh3w-SFD_ND_zyimg_sRQd-QQF';
-const sb=supabase.createClient(SB_URL,SB_KEY);
-const $=s=>document.querySelector(s);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const fmt=ms=>{if(ms==null||!isFinite(ms))return '–';const s=ms/1000;if(s<60)return s.toFixed(3);const m=Math.floor(s/60);return m+':'+(s-m*60).toFixed(3).padStart(6,'0')};
-const fmtL=ms=>{const s=Math.max(0,ms)/1000;if(s<60)return s.toFixed(1);const m=Math.floor(s/60);return m+':'+(s-m*60).toFixed(1).padStart(4,'0')};
-const fmtD=ms=>ms==null?'':(ms>0?'+':'−')+Math.abs(ms/1000).toFixed(3);
-const toast=t=>{const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display='none',2600)};
-const LANES=['int','ext'],LN={int:'Interior',ext:'Exterior'},OTHER={int:'ext',ext:'int'};
-const FREEZE=4000;
-
-let coches=[],race=null,laps=[],records=[],viewId=null,view='carrera',newMode=false,isJudge=false;
-let offs=[];const offset=()=>isJudge||!offs.length?0:Math.min(...offs);   // reloj del juez = Date.now()-offset
-const jnow=()=>Date.now()-offset();
-const seen={int:{id:null,at:0},ext:{id:null,at:0}};
-
-// ---------- navegación ----------
-function show(v){view=v;for(const b of document.querySelectorAll('nav button'))b.classList.toggle('on',b.dataset.v===v);
- for(const s of ['carrera','juez','coches','hist'])$('#v-'+s).classList.toggle('hide',s!==v);
- if(v==='hist')loadHist();if(v==='coches')loadRecords().then(renderCoches);renderRace();scrollTo(0,0)}
-for(const b of document.querySelectorAll('nav button'))b.onclick=()=>{if(b.dataset.v==='carrera'&&viewId){viewId=null;loadRace()}show(b.dataset.v)};
-
-// ---------- datos ----------
-async function loadCoches(){const {data,error}=await sb.from('slot_coches').select('*').order('creado');if(error)return toast('Error al cargar coches');coches=data;renderCoches();fillSel();renderRace()}
-async function loadRecords(){const {data}=await sb.from('slot_records').select('*');if(data)records=data}
-async function loadRace(){
- let q=sb.from('slot_carreras').select('*');
- q=viewId?q.eq('id',viewId):q.order('creado',{ascending:false}).limit(1);
- const {data,error}=await q;if(error)return toast('Sin conexión con la base de datos');
- race=data[0]||null;
- if(race){const r=await sb.from('slot_vueltas').select('*').eq('carrera_id',race.id).order('num');laps=r.data||[]}else laps=[];
- await loadRecords();
- renderRace();judgeSync();
-}
-const car=id=>coches.find(c=>c.id===id);
-const lapsOf=l=>laps.filter(x=>x.carril===l).sort((a,b)=>a.num-b.num);
-function recordOf(l){ // récord histórico del coche en ese carril, incluyendo la carrera actual
- const cid=race&&race['coche_'+l];if(!cid)return null;
- const r=records.find(x=>x.coche_id===cid&&x.carril===l);
- const cur=lapsOf(l).filter(x=>!x.manual).map(x=>x.tiempo_ms);
- const v=[...(r?[r.record_ms]:[]),...cur];return v.length?Math.min(...v):null;
-}
-
-// ---------- tiempo real ----------
-const ch=sb.channel('slot',{config:{broadcast:{self:false}}});
-ch.on('broadcast',{event:'tick'},({payload})=>{if(isJudge||!payload||!payload.t)return;offs.push(Date.now()-payload.t);if(offs.length>30)offs.shift()})
-.on('postgres_changes',{event:'*',schema:'public',table:'slot_vueltas'},p=>{
-  const r=p.new&&p.new.carrera_id?p.new:p.old;
-  if(!race||(r.carrera_id&&r.carrera_id!==race.id)){if(p.eventType==='DELETE')loadRace();return}
-  if(p.eventType==='INSERT'){if(!laps.some(x=>x.id===p.new.id))laps.push(p.new)}
-  else if(p.eventType==='DELETE')laps=laps.filter(x=>x.id!==p.old.id);
-  renderRace();judgeSync();
-}).on('postgres_changes',{event:'*',schema:'public',table:'slot_carreras'},p=>{
-  if(viewId&&p.new&&p.new.id!==viewId)return;
-  if(race&&p.new&&p.new.id===race.id){race=p.new;renderRace();judgeSync()}else if(!viewId)loadRace();
-}).on('postgres_changes',{event:'*',schema:'public',table:'slot_coches'},()=>loadCoches())
-.subscribe(s=>{const on=s==='SUBSCRIBED';$('#net').classList.toggle('on',on);$('#net span').textContent=on?'En directo':'Reconectando';if(on)loadRace()});
-setInterval(()=>{if(isJudge)ch.send({type:'broadcast',event:'tick',payload:{t:Date.now()}})},1000);
-
-// ---------- preparación ----------
-function fillSel(){
- const o='<option value="">Sin coche</option>'+coches.map(c=>`<option value="${esc(c.id)}">${esc(c.nombre)}</option>`).join('');
- for(const id of ['#sCi','#sCe']){const s=$(id),v=s.value;s.innerHTML=o;s.value=v}
- const last=LS.get('lastSetup',null);
- if(last&&!fillSel.done){fillSel.done=1;for(const k in last){const e=$('#'+k);if(e&&(e.tagName!=='SELECT'||coches.some(c=>c.id===last[k])))e.value=last[k]}}
-}
-for(const b of document.querySelectorAll('[data-st]'))b.onclick=()=>{const i=$('#sV');i.value=Math.min(500,Math.max(1,(+i.value||10)+ +b.dataset.st))};
-async function crear(){
- const g=id=>$('#'+id).value,set={sCi:g('sCi'),sCe:g('sCe'),sPi:g('sPi'),sPe:g('sPe'),sV:g('sV'),sE:g('sE'),sLi:g('sLi'),sLe:g('sLe')};
- LS.set('lastSetup',set);
- const row={coche_int:set.sCi||null,coche_ext:set.sCe||null,piloto_int:set.sPi.trim(),piloto_ext:set.sPe.trim(),
-  vueltas_objetivo:Math.min(500,Math.max(1,+set.sV||10)),escala:Math.min(200,Math.max(1,+set.sE||32)),
-  largo_int_m:Math.max(.1,+set.sLi||5),largo_ext_m:Math.max(.1,+set.sLe||5)};
- const {error}=await sb.from('slot_carreras').insert(row);
- if(error)return toast('No se pudo crear: '+error.message);viewId=null;newMode=false;loadRace();
-}
-
-// ---------- estadísticas ----------
-function stats(l){
- const ls=lapsOf(l),n=ls.length,t=ls.map(x=>x.tiempo_ms);
- const largo=+race['largo_'+l+'_m'],tot=t.reduce((a,b)=>a+b,0);
- const best=n?Math.min(...t):null;
- const start=race['inicio_'+l+'_ms']??null;
- return {n,ls,last:n?t[n-1]:null,prev:n>1?t[n-2]:null,best,avg:n?tot/n:null,tot,rec:recordOf(l),
-  kmh:n?largo*n/(tot/1000)*3.6:null,lastMark:n?ls[n-1].marca_ms:start,done:n>=race.vueltas_objetivo};
-}
-function lapClass(x,S){if(!x.manual&&x.tiempo_ms===S.rec)return 'rec';if(x.tiempo_ms===S.best)return 'pbc';return ''}
-function positions(S){const a=S.int,b=S.ext;if(!a.n&&!b.n)return null;
- if(a.n!==b.n)return a.n>b.n?'int':'ext';return a.lastMark<=b.lastMark?'int':'ext'}
-
-function renderRace(){
- const has=!!race&&race.estado!=='cancelada';
- const showSetup=!viewId&&(!has||(race.estado==='terminada'&&newMode));
- $('#setup').classList.toggle('hide',!showSetup);$('#race').classList.toggle('hide',showSetup||!race);
- renderDock(showSetup);
- if(showSetup||!race)return;
- const S={int:stats('int'),ext:stats('ext')},obj=race.vueltas_objetivo,lead=positions(S);
- const est={preparada:'Esperando la salida',cuenta:'Semáforo en el móvil juez',en_curso:'En carrera',terminada:'Terminada',cancelada:'Cancelada'}[race.estado];
- $('#estado span').textContent=est;$('#estado').className=race.estado;
- $('#rTit').textContent=(viewId?new Date(race.creado).toLocaleDateString('es-ES',{day:'numeric',month:'short'})+' · ':'')+obj+' vueltas';
- $('#lanes').innerHTML=LANES.map(l=>{const s=S[l],c=car(race['coche_'+l]),o=S[OTHER[l]];
-  const gap=s.n&&o.n&&s.n===o.n?s.tot-o.tot:null;
-  return `<div class="lane ${l}">${race.ganador===l?'<span class="win">Ganador</span>':''}<div class="pad">
-  <div class="top"><b>${LN[l]}</b>${lead?`<span class="pos ${lead===l?'p1':''}">P${lead===l?1:2}</span>`:''}</div>
-  <h2><i class="dot" style="background:${esc(c?.color||'#555')}"></i><span>${esc(c?c.nombre:'Sin coche')}</span></h2>
-  <div class="pil">${esc(race['piloto_'+l])}</div>
-  <div class="lapc"><span class="num">${s.n}</span><small>/ ${obj}</small></div>
-  <div class="prog"><i style="width:${Math.min(100,s.n/obj*100)}%"></i></div></div>
-  <div class="live" id="lv-${l}"><span class="lb">–</span><span class="t">0.000</span><span class="dl"></span></div>
-  <div class="kv">
-   <div><span>Mejor</span><b class="${s.best&&s.best===s.rec?'rec':''}">${fmt(s.best)}</b></div>
-   <div><span>Récord coche</span><b class="rec">${fmt(s.rec)}</b></div>
-   <div><span>Media</span><b>${fmt(s.avg)}</b></div>
-   <div><span>Vel. media</span><b>${s.kmh?s.kmh.toFixed(1):'–'}</b> <small>km/h</small></div>
-   <div><span>A escala 1:${race.escala}</span><b>${s.kmh?Math.round(s.kmh*race.escala):'–'}</b> <small>km/h</small></div>
-   <div><span>Diferencia</span><b>${gap==null?'–':fmtD(gap)}</b></div>
-  </div></div>`}).join('');
- // detectar vuelta nueva para congelar el crono
- for(const l of LANES){const s=S[l],x=s.n?s.ls[s.n-1]:null;
-  if(x&&x.id!==seen[l].id){seen[l]={id:x.id,at:(jnow()-x.marca_ms<FREEZE)?Date.now()-Math.max(0,jnow()-x.marca_ms):0}}
-  if(!x)seen[l]={id:null,at:0}}
- tickLive();
- // tabla vuelta a vuelta
- const max=Math.max(S.int.n,S.ext.n);
- if(!max)$('#tabla').innerHTML='<p class="mut">Aún no hay vueltas.</p>';
- else{let h=`<table class="tbl"><thead><tr><th>Vuelta</th><th style="color:var(--int)">Interior</th><th style="color:var(--ext)">Exterior</th></tr></thead><tbody>`;
-  for(let i=max;i>=1;i--){h+='<tr><td>'+i+'</td>'+LANES.map(l=>{const x=S[l].ls[i-1];if(!x)return '<td></td>';const p=S[l].ls[i-2];const d=p?x.tiempo_ms-p.tiempo_ms:null;
-   return `<td><b class="${lapClass(x,S[l])}">${fmt(x.tiempo_ms)}${x.manual?' ✎':''}</b><em class="${d==null?'mut':d>0?'up':'dn'}">${d==null?'·':fmtD(d)}</em></td>`}).join('')+'</tr>'}
-  $('#tabla').innerHTML=h+'</tbody></table>'}
- drawChart(S);
-}
-function tickLive(){
- if(!race||view!=='carrera'||$('#race').classList.contains('hide'))return;
- for(const l of LANES){const el=$('#lv-'+l);if(!el)continue;const s=stats(l);
-  const lb=el.querySelector('.lb'),t=el.querySelector('.t'),dl=el.querySelector('.dl');
-  const running=race.estado==='en_curso'&&!s.done&&s.lastMark!=null;
-  const frozen=s.n&&(!running||Date.now()-seen[l].at<FREEZE);
-  el.classList.toggle('frz',!!frozen);
-  if(frozen){const x=s.ls[s.n-1],cls=lapClass(x,s),d=s.prev!=null?s.last-s.prev:null;
-   el.style.setProperty('--k',cls==='rec'?'var(--rec)':cls==='pbc'?'var(--pb)':d!=null&&d>0?'var(--slow)':'var(--ink)');
-   lb.textContent=(s.done?'Vuelta final':'Vuelta '+s.n)+(cls==='rec'?' · récord':cls==='pbc'&&s.n>1?' · mejor vuelta':'');
-   t.textContent=fmt(s.last);dl.className='dl '+(d==null?'':d>0?'up':'dn');dl.textContent=d==null?'':fmtD(d)+' vs anterior';
-  }else if(running){const e=jnow()-s.lastMark;lb.textContent='Vuelta '+(s.n+1)+' en curso';t.textContent=e<60000?(e/1000).toFixed(2):fmtL(e);
-   const ref=s.best;dl.className='dl '+(ref&&e>ref?'up':'');dl.textContent=ref?(e>ref?'+'+((e-ref)/1000).toFixed(1)+' sobre la mejor':'Mejor: '+fmt(ref)):'';
-  }else{el.style.removeProperty('--k');
-   lb.textContent=race.estado==='en_curso'?'En parrilla':race.estado==='cuenta'?'Semáforo':race.estado==='terminada'?'Sin vueltas':'Preparado';t.textContent='0.000';dl.textContent=''}
- }
- const c=$('#clock');
- if(race.estado==='en_curso'&&race.salida_ms)c.textContent=fmtL(jnow()-race.salida_ms);
- else if(race.estado==='terminada'&&race.salida_ms){const e=Math.max(0,...laps.map(x=>x.marca_ms),race.fin_ms||0);c.textContent=fmtL(e-race.salida_ms)}
- else c.textContent='0:00.0';
-}
-setInterval(tickLive,50);
-
-function renderDock(setup){
- const d=$('#dockIn');let h='';
- if(view==='carrera'){
-  if(setup)h='<button class="btn w" id="bCrear">Crear carrera</button>';
-  else if(viewId)h='<button class="btn ghost" id="rBack">Volver a la carrera actual</button>';
-  else if(race){
-   if(race.estado==='preparada')h='<button class="btn ghost" id="rCan" style="flex:0 0 auto">Cancelar</button><button class="btn go" id="rGo">Dar la salida</button>';
-   else if(race.estado==='en_curso'||race.estado==='cuenta')h='<button class="btn ghost" id="rEnd">Terminar carrera</button>';
-   else if(race.estado==='terminada')h='<button class="btn ghost" id="rRep">Revancha</button><button class="btn" id="rNew">Nueva carrera</button>';
-  }
- }
- if(d.dataset.h!==h){d.innerHTML=h;d.dataset.h=h;$('#dock').classList.toggle('hide',!h)}
- const on=(id,f)=>{const e=$('#'+id);if(e)e.onclick=f};
- on('bCrear',crear);
- on('rGo',()=>upd({estado:'cuenta'}));
- on('rEnd',()=>{const e=$('#rEnd');if(e.dataset.ok)upd({estado:'terminada',fin_ms:Date.now()-offset()});else{e.dataset.ok=1;e.textContent='Pulsa otra vez para terminar';setTimeout(()=>{if(e.isConnected){delete e.dataset.ok;e.textContent='Terminar carrera'}},3000)}});
- on('rCan',()=>upd({estado:'cancelada'}));
- on('rNew',()=>{newMode=true;renderRace()});
- on('rRep',async()=>{const r=race;const {error}=await sb.from('slot_carreras').insert({coche_int:r.coche_ext,coche_ext:r.coche_int,piloto_int:r.piloto_ext,piloto_ext:r.piloto_int,vueltas_objetivo:r.vueltas_objetivo,escala:r.escala,largo_int_m:r.largo_int_m,largo_ext_m:r.largo_ext_m});if(error)toast(error.message);else toast('Revancha con los carriles cambiados');newMode=false;loadRace()});
- on('rBack',()=>{viewId=null;loadRace()});
-}
-async function upd(p){if(!race)return;const {error}=await sb.from('slot_carreras').update(p).eq('id',race.id);if(error)toast(error.message);else Object.assign(race,p)}
-
-function drawChart(S){
- const svg=$('#chart'),W=svg.clientWidth||600,H=170,pl=40;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
- const all=[...S.int.ls,...S.ext.ls].map(x=>x.tiempo_ms);
- if(!all.length){svg.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="#8b919c" font-size="13">Se dibuja al completar vueltas</text>`;return}
- const n=Math.max(S.int.n,S.ext.n,2),lo=Math.min(...all)*.98,hi=Math.max(...all)*1.02;
- const x=i=>pl+(i-1)/(n-1)*(W-pl-12),y=v=>12+(hi-v)/(hi-lo||1)*(H-40);
- let g='';for(const v of [lo,(lo+hi)/2,hi])g+=`<line x1="${pl}" x2="${W-12}" y1="${y(v)}" y2="${y(v)}" stroke="#262a32"/><text x="${pl-6}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="#8b919c">${(v/1000).toFixed(2)}</text>`;
- for(const l of LANES){const p=S[l].ls.map(q=>`${x(q.num)},${y(q.tiempo_ms)}`);if(!p.length)continue;const c=l==='int'?'#ff3b3b':'#2f7bff';
-  g+=`<polyline points="${p.join(' ')}" fill="none" stroke="${c}" stroke-width="2.5" stroke-linejoin="round"/>`+S[l].ls.map(q=>{const k=lapClass(q,S[l]);return `<circle cx="${x(q.num)}" cy="${y(q.tiempo_ms)}" r="${k?5:3.5}" fill="${k==='rec'?'#b36bff':k==='pbc'?'#2fd27a':c}" stroke="#131519" stroke-width="1.5"/>`}).join('')}
- g+=`<text x="${pl}" y="${H-6}" font-size="11" fill="#8b919c">vuelta 1</text><text x="${W-12}" y="${H-6}" text-anchor="end" font-size="11" fill="#8b919c">vuelta ${n}</text>`;
- svg.innerHTML=g;
-}
-new ResizeObserver(()=>{if(race&&view==='carrera')drawChart({int:stats('int'),ext:stats('ext')})}).observe($('#chart'));
-
-// ---------- coches ----------
-function renderCoches(){
- $('#cars').innerHTML=coches.length?coches.map(c=>{const r=l=>records.find(x=>x.coche_id===c.id&&x.carril===l);
-  return `<div class="car"><span class="sw" style="background:${esc(c.color)}"></span><div><h3>${esc(c.nombre)}</h3>${c.notas?`<div class="mut">${esc(c.notas)}</div>`:''}
-  <div class="recs"><div>Récord interior<b>${fmt(r('int')?.record_ms)}</b></div><div>Récord exterior<b>${fmt(r('ext')?.record_ms)}</b></div></div>
-  <div class="mut" data-cs="${esc(c.id)}" style="margin-top:4px"></div></div><button class="del" data-del="${esc(c.id)}">Borrar</button></div>`}).join(''):'<p class="mut" style="margin:0">Todavía no hay coches. Añade los que tengas para elegirlos en cada carrera.</p>';
- for(const b of document.querySelectorAll('[data-del]'))b.onclick=async()=>{if(!b.dataset.ok){b.dataset.ok=1;b.textContent='¿Seguro?';b.style.color='var(--int)';return}const {error}=await sb.from('slot_coches').delete().eq('id',b.dataset.del);if(error)toast(error.message)};
- if(!coches.length)$('#addCar').open=true;
- carStats();
-}
-async function carStats(){
- const {data,error}=await sb.from('slot_carreras').select('coche_int,coche_ext,ganador').eq('estado','terminada');if(error)return;
- for(const c of coches){let n=0,w=0;for(const r of data)for(const l of LANES)if(r['coche_'+l]===c.id){n++;if(r.ganador===l)w++}
-  const e=document.querySelector(`[data-cs="${CSS.escape(c.id)}"]`);if(e)e.textContent=n?`${n} carreras · ${w} victorias`:'Sin carreras todavía'}
-}
-$('#bCoche').onclick=async()=>{const n=$('#cN').value.trim();if(!n)return toast('Ponle un nombre');
- const {error}=await sb.from('slot_coches').insert({nombre:n,color:$('#cC').value,notas:$('#cT').value.trim()});
- if(error)return toast(error.message);$('#cN').value='';$('#cT').value='';toast('Coche añadido')};
-
-// ---------- historial ----------
-async function loadHist(){
- const [r1,r2]=await Promise.all([sb.from('slot_carreras').select('*').eq('estado','terminada').order('creado',{ascending:false}).limit(100),sb.from('slot_resumen').select('*')]);
- if(r1.error)return $('#hist').innerHTML='<p class="mut">Sin conexión.</p>';
- if(!r1.data.length)return $('#hist').innerHTML='<div class="card"><p class="mut" style="margin:0">Cuando terminéis carreras aparecerán aquí.</p></div>';
- $('#hist').innerHTML=r1.data.map(r=>{
-  const ln=l=>{const c=car(r['coche_'+l]),s=r2.data?.find(x=>x.carrera_id===r.id&&x.carril===l);
-   return `<div class="ln"><i style="background:var(--${l})"></i><span><b>${esc(c?c.nombre:'Sin coche')}</b>${r.ganador===l?' <span class="badge" style="background:var(--gold);color:#111;margin:0">Ganador</span>':''}<br><span class="mut">${s?s.vueltas+' vueltas · media '+fmt(s.media_ms):'sin vueltas'}</span></span><span class="t" style="font-size:20px;font-weight:600">${s?fmt(s.mejor_ms):'–'}</span></div>`};
-  return `<button class="hr" data-r="${esc(r.id)}"><div class="row"><b>${new Date(r.creado).toLocaleString('es-ES',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</b><span class="mut">${r.vueltas_objetivo} vueltas · mejor vuelta</span></div>${ln('int')}${ln('ext')}</button>`}).join('');
- for(const b of document.querySelectorAll('[data-r]'))b.onclick=()=>{viewId=b.dataset.r;loadRace();show('carrera')};
-}
-
-// ---------- JUEZ (cámara) ----------
-const video=$('#cam'),ov=$('#ov'),octx=ov.getContext('2d');
-const work=document.createElement('canvas'),wctx=work.getContext('2d',{willReadFrequently:true});
-const SZ=24;work.width=SZ;work.height=SZ*2;
-let roi=LS.get('roi',{int:null,ext:null}),marking=null,drag=null,actx=null;
-const det={int:{bg:null,act:false,lvl:0,last:0,quiet:0},ext:{bg:null,act:false,lvl:0,last:0,quiet:0}};
-const busy={int:false,ext:false};
-const sens=$('#sens'),minLap=$('#minLap');
-sens.value=LS.get('sens',18);minLap.value=LS.get('minLap',2);$('#firstStart').checked=LS.get('firstStart',true);
-const upMin=()=>$('#minLapV').textContent=(+minLap.value).toFixed(1);upMin();
-sens.oninput=()=>LS.set('sens',+sens.value);minLap.oninput=()=>{LS.set('minLap',+minLap.value);upMin()};
-$('#firstStart').onchange=e=>LS.set('firstStart',e.target.checked);
-
-function beep(f=1200,d=.08){try{actx=actx||new AudioContext();const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;o.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(.3,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+d);o.start();o.stop(actx.currentTime+d)}catch(e){}}
-
-$('#bCam').onclick=async()=>{
- try{actx=actx||new AudioContext()}catch(e){}
- try{
-  const st=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:640},height:{ideal:480},frameRate:{ideal:60}}});
-  video.srcObject=st;await video.play();isJudge=true;offs=[];
-  $('#judge').classList.remove('hide');$('#judgeIntro').classList.add('hide');$('#camErr').textContent='';
-  try{await navigator.wakeLock.request('screen')}catch(e){}
-  const fr=st.getVideoTracks()[0].getSettings().frameRate;$('#fps').textContent='Cámara a '+(fr?Math.round(fr):'?')+' fps · precisión ±'+(fr?Math.round(1000/fr):'?')+' ms';
-  sizeOv();loop();judgeSync();
- }catch(e){$('#camErr').textContent='No se pudo abrir la cámara: '+e.message+'. Comprueba que la app tiene permiso de cámara (Ajustes del móvil → Aplicaciones → Control de carrera → Permisos).'}
-};
-function sizeOv(){ov.width=ov.clientWidth*devicePixelRatio;ov.height=ov.clientHeight*devicePixelRatio;drawOv()}
-new ResizeObserver(()=>{if(video.srcObject)sizeOv()}).observe($('#camWrap'));
-
-const markBtns={int:$('#mInt'),ext:$('#mExt')};
-for(const l of LANES)markBtns[l].onclick=()=>{marking=marking===l?null:l;for(const k of LANES)markBtns[k].classList.toggle('on',marking===k);
- $('#mHelp').textContent=marking?'Arrastra el dedo sobre la imagen para cubrir el carril '+LN[l].toLowerCase()+' justo en la meta, de borde a borde.':''};
-const pt=e=>{const r=ov.getBoundingClientRect(),t=e.touches?e.touches[0]:e;return{x:Math.min(1,Math.max(0,(t.clientX-r.left)/r.width)),y:Math.min(1,Math.max(0,(t.clientY-r.top)/r.height))}};
-const down=e=>{if(!marking)return;e.preventDefault();const p=pt(e);drag={x0:p.x,y0:p.y,x1:p.x,y1:p.y}};
-const move=e=>{if(!drag)return;e.preventDefault();const p=pt(e);drag.x1=p.x;drag.y1=p.y;drawOv()};
-const up=()=>{if(!drag)return;const r={x:Math.min(drag.x0,drag.x1),y:Math.min(drag.y0,drag.y1),w:Math.abs(drag.x1-drag.x0),h:Math.abs(drag.y1-drag.y0)};
- if(r.w>.01&&r.h>.01){roi[marking]=r;LS.set('roi',roi);det[marking].bg=null}drag=null;marking=null;for(const k of LANES)markBtns[k].classList.remove('on');$('#mHelp').textContent='';drawOv()};
-ov.addEventListener('touchstart',down,{passive:false});ov.addEventListener('touchmove',move,{passive:false});ov.addEventListener('touchend',up);
-ov.addEventListener('mousedown',down);ov.addEventListener('mousemove',move);addEventListener('mouseup',up);
-
-function drawOv(){const W=ov.width,H=ov.height;octx.clearRect(0,0,W,H);octx.lineWidth=2*devicePixelRatio;
- for(const l of LANES){const r=roi[l];if(!r)continue;const c=l==='int'?'#ff3b3b':'#2f7bff';octx.strokeStyle=c;octx.fillStyle=det[l].act?c+'aa':c+'26';octx.fillRect(r.x*W,r.y*H,r.w*W,r.h*H);octx.strokeRect(r.x*W,r.y*H,r.w*W,r.h*H)}
- if(drag){octx.strokeStyle='#e8c547';octx.setLineDash([8,6]);octx.strokeRect(Math.min(drag.x0,drag.x1)*W,Math.min(drag.y0,drag.y1)*H,Math.abs(drag.x1-drag.x0)*W,Math.abs(drag.y1-drag.y0)*H);octx.setLineDash([])}}
-
-function sample(r,oy){const vw=video.videoWidth,vh=video.videoHeight;wctx.drawImage(video,r.x*vw,r.y*vh,Math.max(1,r.w*vw),Math.max(1,r.h*vh),0,oy,SZ,SZ);
- const d=wctx.getImageData(0,oy,SZ,SZ).data,g=new Float32Array(SZ*SZ);for(let i=0;i<g.length;i++)g[i]=d[i*4]*.3+d[i*4+1]*.59+d[i*4+2]*.11;return g}
-function process(tEpoch){
- if(!video.videoWidth)return;
- LANES.forEach((l,k)=>{const r=roi[l],D=det[l];if(!r)return;const g=sample(r,k*SZ);
-  if(!D.bg){D.bg=g;return}
-  let s=0;for(let i=0;i<g.length;i++)s+=Math.abs(g[i]-D.bg[i]);const lvl=s/g.length;D.lvl=lvl;
-  const thr=+sens.value;
-  if(!D.act&&lvl>thr){D.act=true;D.quiet=0;if(tEpoch-D.last>=+minLap.value*1000){D.last=tEpoch;crossing(l,tEpoch)}}
-  else if(D.act){if(lvl<thr*.5){if(++D.quiet>=3)D.act=false}else D.quiet=0}
-  if(!D.act){const a=.04;for(let i=0;i<g.length;i++)D.bg[i]+=(g[i]-D.bg[i])*a}
- });
- if(view==='juez'){for(const l of LANES){const el=$(l==='int'?'#jlInt':'#jlExt');el.querySelector('i').style.width=Math.min(100,det[l].lvl/60*100)+'%';el.querySelector('u').style.left=(sens.value/60*100)+'%';
-  $(l==='int'?'#jsInt':'#jsExt').textContent=roi[l]?(det[l].act?'Coche en meta':'Vigilando'):'Sin marcar'}
- drawOv()}
-}
-function loop(){
- if(video.requestVideoFrameCallback){const f=(now,md)=>{const t=md&&md.captureTime?performance.timeOrigin+md.captureTime:performance.timeOrigin+now;process(t);video.requestVideoFrameCallback(f)};video.requestVideoFrameCallback(f)}
- else{const f=now=>{process(performance.timeOrigin+now);requestAnimationFrame(f)};requestAnimationFrame(f)}
-}
-
-// registro de vueltas (solo en el móvil juez)
-async function addLap(l,t,manual){
- if(!race||race.estado!=='en_curso'||viewId)return toast('No hay carrera en curso');
- if(busy[l])return;const s=stats(l);if(s.done)return;
- let from=s.lastMark;
- if(from==null){
-  if($('#firstStart').checked&&!manual){busy[l]=true;await upd({['inicio_'+l+'_ms']:Math.round(t)});busy[l]=false;beep(900,.06);toast('Crono en marcha · '+LN[l]);renderRace();return}
-  from=race.salida_ms;
- }
- const tiempo=Math.round(t-from);if(tiempo<=0)return;
- busy[l]=true;
- const row={carrera_id:race.id,carril:l,num:s.n+1,tiempo_ms:tiempo,marca_ms:Math.round(t),manual:!!manual};
- const {data,error}=await sb.from('slot_vueltas').insert(row).select().single();busy[l]=false;
- if(error)return toast('Vuelta no guardada: '+error.message);
- if(!laps.some(x=>x.id===data.id))laps.push(data);
- const n=row.num,on=stats(OTHER[l]).n,p={};
- if(n>=race.vueltas_objetivo&&!race.ganador)p.ganador=l;
- if(n>=race.vueltas_objetivo&&on>=race.vueltas_objetivo){p.estado='terminada';p.fin_ms=Math.round(t)}
- const st=stats(l);beep(!manual&&tiempo===st.rec?1800:l==='int'?1300:900,!manual&&tiempo===st.rec?.25:.1);
- if(Object.keys(p).length){await upd(p);if(p.ganador){beep(1600,.6);toast('¡Gana el carril '+LN[l].toLowerCase()+'!')}if(p.estado)loadRecords()}
- renderRace();
-}
-function crossing(l,t){
- const el=$(l==='int'?'#jlInt':'#jlExt');el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');
- if($('#test').checked){beep(l==='int'?1300:900,.1);return}
- addLap(l,t,false);
-}
-$('#aInt').onclick=()=>addLap('int',Date.now(),true);$('#aExt').onclick=()=>addLap('ext',Date.now(),true);
-for(const l of LANES)$(l==='int'?'#uInt':'#uExt').onclick=async()=>{const s=stats(l);if(!s.n)return;const x=s.ls[s.n-1];
- const {error}=await sb.from('slot_vueltas').delete().eq('id',x.id);if(error)return toast(error.message);laps=laps.filter(y=>y.id!==x.id);renderRace();toast('Vuelta '+x.num+' borrada')};
-
-// semáforo: lo ejecuta solo el móvil con la cámara activa
-let counting=false;
-async function judgeSync(){
- if(!isJudge||!race||race.estado!=='cuenta'||counting||viewId)return;
- counting=true;show('juez');const cd=$('#cd');
- for(const n of [3,2,1]){cd.textContent=n;cd.style.color='#ff3b3b';beep(600,.25);await new Promise(r=>setTimeout(r,1000))}
- const t0=Date.now();cd.textContent='¡YA!';cd.style.color='#2fd27a';beep(1400,.6);
- for(const l of LANES)det[l].last=0;
- const p={estado:'en_curso',salida_ms:t0};
- if(!$('#firstStart').checked){p.inicio_int_ms=t0;p.inicio_ext_ms=t0}
- await upd(p);
- setTimeout(()=>cd.textContent='',1200);counting=false;
-}
-
-loadCoches();
-}
-</script>
+<script src="app.js"></script>
 </body>
 </html>

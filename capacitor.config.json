@@ -1,0 +1,6 @@
+{
+  "appId": "com.davidvives.carrera",
+  "appName": "Control de carrera",
+  "webDir": "www",
+  "android": { "backgroundColor": "#14161a" }
+}

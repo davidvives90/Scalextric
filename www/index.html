@@ -189,7 +189,7 @@ td.best{color:var(--ok);font-weight:700}
 </nav>
 <div id="toast" style="position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;display:none;z-index:9;max-width:90vw"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="supabase.js"></script>
 <script>
 {
 const SB_URL='https://qglbfkdllorvozaswxbr.supabase.co';
@@ -381,7 +381,7 @@ $('#bCam').onclick=async()=>{
   try{wake=await navigator.wakeLock.request('screen');document.addEventListener('visibilitychange',async()=>{if(document.visibilityState==='visible')try{wake=await navigator.wakeLock.request('screen')}catch(e){}})}catch(e){}
   const fr=st.getVideoTracks()[0].getSettings().frameRate;$('#fps').textContent='Cámara a '+(fr?Math.round(fr):'?')+' fotogramas/s → precisión aprox. ±'+(fr?Math.round(1000/fr):'?')+' ms. Mantén el móvil enchufado.';
   sizeOv();loop();
- }catch(e){$('#camErr').textContent='No se pudo abrir la cámara: '+e.message+'. La app tiene que abrirse desde una dirección https y hay que dar permiso a la cámara.'}
+ }catch(e){$('#camErr').textContent='No se pudo abrir la cámara: '+e.message+'. Comprueba que la app tiene permiso de cámara (Ajustes del móvil → Aplicaciones → Control de carrera → Permisos).'}
 };
 function sizeOv(){ov.width=ov.clientWidth*devicePixelRatio;ov.height=ov.clientHeight*devicePixelRatio;drawOv()}
 new ResizeObserver(()=>{if(video.srcObject)sizeOv()}).observe($('#camWrap'));

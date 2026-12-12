@@ -33,6 +33,7 @@ jobs:
         run: |
           npx cap add android
           npx cap sync android
+          cp -r android-extra/res/. android/app/src/main/res/
           cp android-extra/MainActivity.java android/app/src/main/java/com/davidvives/carrera/MainActivity.java
           # Permiso de cámara
           sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.CAMERA" />\n    <uses-feature android:name="android.hardware.camera" android:required="false" />#' android/app/src/main/AndroidManifest.xml
